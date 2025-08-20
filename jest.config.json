@@ -1,0 +1,53 @@
+{
+	"scripts": {
+		"test": "jest",
+		"test:watch": "jest --watch",
+		"test:coverage": "jest --coverage",
+		"test:ci": "jest --ci --coverage --watchAll=false"
+	},
+	"jest": {
+		"preset": "ts-jest",
+		"testEnvironment": "jsdom",
+		"setupFilesAfterEnv": ["<rootDir>/src/test/setup.ts"],
+		"moduleNameMapping": {
+			"^@/(.*)$": "<rootDir>/client/src/$1",
+			"^@shared/(.*)$": "<rootDir>/shared/$1",
+			"^@server/(.*)$": "<rootDir>/server/$1"
+		},
+		"testMatch": [
+			"<rootDir>/client/src/**/__tests__/**/*.(ts|tsx|js|jsx)",
+			"<rootDir>/client/src/**/*.(test|spec).(ts|tsx|js|jsx)",
+			"<rootDir>/server/**/__tests__/**/*.(ts|js)",
+			"<rootDir>/server/**/*.(test|spec).(ts|js)"
+		],
+		"collectCoverageFrom": [
+			"client/src/**/*.(ts|tsx)",
+			"server/**/*.(ts|js)",
+			"shared/**/*.(ts|js)",
+			"!**/*.d.ts",
+			"!**/node_modules/**",
+			"!**/__tests__/**",
+			"!**/test/**",
+			"!client/src/main.tsx",
+			"!vite.config.ts"
+		],
+		"coverageThreshold": {
+			"global": {
+				"branches": 70,
+				"functions": 70,
+				"lines": 70,
+				"statements": 70
+			}
+		},
+		"transform": {
+			"^.+\\.(ts|tsx)$": [
+				"ts-jest",
+				{
+					"tsconfig": "tsconfig.json"
+				}
+			]
+		},
+		"moduleFileExtensions": ["ts", "tsx", "js", "jsx", "json"],
+		"testTimeout": 10000
+	}
+}

@@ -1,0 +1,25 @@
+{
+	"apps": [
+		{
+			"name": "music-dj-server",
+			"script": "./dist/index.js",
+			"cwd": "/opt/music-dj",
+			"instances": 1,
+			"exec_mode": "cluster",
+			"env": {
+				"NODE_ENV": "production",
+				"PORT": 3000
+			},
+			"error_file": "/var/log/music-dj/error.log",
+			"out_file": "/var/log/music-dj/out.log",
+			"log_file": "/var/log/music-dj/combined.log",
+			"time": true,
+			"max_memory_restart": "500M",
+			"restart_delay": 4000,
+			"autorestart": true,
+			"watch": false,
+			"ignore_watch": ["node_modules", "uploads", "results"],
+			"kill_timeout": 3000
+		}
+	]
+}

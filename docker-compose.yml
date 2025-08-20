@@ -1,0 +1,58 @@
+# @format
+
+version: "3.8"
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://musicdjuser:password@db:5432/musicdjdb
+      - AWS_REGION=us-east-1
+      - S3_BUCKET_NAME=your-bucket-name
+      - SESSION_SECRET=your-session-secret
+    volumes:
+      - uploads:/app/uploads
+      - results:/app/results
+      - ./pretrained_models:/app/pretrained_models
+    depends_on:
+      - db
+      - redis
+    restart: unless-stopped
+
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=musicdjdb
+      - POSTGRES_USER=musicdjuser
+      - POSTGRES_PASSWORD=password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+      - ./ssl:/etc/nginx/ssl
+    depends_on:
+      - app
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  uploads:
+  results:
